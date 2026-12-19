@@ -134,4 +134,13 @@ public void ReturnBook_ShouldRejectUnknownRecord()
     Assert.Throws<InvalidOperationException>(
         () => service.ReturnBook(999));
 }
+[Fact]
+public void ReturnCopy_ShouldNotExceedTotalCopies()
+{
+    var book = new LibraryManagementSystem.Models.Book(
+        1, "Clean Code", "Robert C. Martin", 3);
+
+    Assert.Throws<InvalidOperationException>(
+        () => book.ReturnCopy());
+}
 }

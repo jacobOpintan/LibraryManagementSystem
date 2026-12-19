@@ -1,3 +1,4 @@
+
 namespace LibraryManagementSystem.Models;
 
 public class Book
@@ -5,9 +6,10 @@ public class Book
     public int Id { get; }
     public string Title { get; }
     public string Author { get; }
+    public int TotalCopies { get; }
     public int AvailableCopies { get; private set; }
 
-    public Book(int id, string title, string author, int availableCopies)
+    public Book(int id, string title, string author, int quantity)
     {
         if (string.IsNullOrWhiteSpace(title))
             throw new ArgumentException("Book title cannot be empty.");
@@ -15,13 +17,14 @@ public class Book
         if (string.IsNullOrWhiteSpace(author))
             throw new ArgumentException("Author cannot be empty.");
 
-        if (availableCopies < 0)
-            throw new ArgumentException("Available copies cannot be negative.");
+        if (quantity <= 0)
+            throw new ArgumentException("Quantity must be greater than zero.");
 
         Id = id;
         Title = title;
         Author = author;
-        AvailableCopies = availableCopies;
+        TotalCopies = quantity;
+        AvailableCopies = quantity;
     }
 
     public void BorrowCopy()
@@ -34,6 +37,10 @@ public class Book
 
     public void ReturnCopy()
     {
+        if (AvailableCopies >= TotalCopies)
+            throw new InvalidOperationException(
+                "All book copies are already available.");
+
         AvailableCopies++;
     }
 }
