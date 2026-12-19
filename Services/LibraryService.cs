@@ -44,19 +44,19 @@ public class LibraryService
         _borrowers.Add(new Borrower(_nextBorrowerId++, name));
     }
 
-    public List<Book> GetAllBooks()
+    public IReadOnlyList<Book> GetAllBooks()
     {
-        return _books;
+        return _books.AsReadOnly();
     }
 
-    public List<Borrower> GetAllBorrowers()
+    public IReadOnlyList<Borrower> GetAllBorrowers()
     {
-        return _borrowers;
+        return _borrowers.AsReadOnly();
     }
 
-    public List<BorrowRecord> GetAllBorrowRecords()
+    public IReadOnlyList<BorrowRecord> GetAllBorrowRecords()
     {
-        return _borrowRecords;
+        return _borrowRecords.AsReadOnly();
     }
 
     public void BorrowBook(int borrowerId, int bookId)
@@ -76,7 +76,7 @@ public class LibraryService
         if (book.AvailableCopies <= 0)
             throw new InvalidOperationException("No available copies.");
 
-        book.AvailableCopies--;
+        book.BorrowCopy();
 
         _borrowRecords.Add(
             new BorrowRecord(
@@ -101,7 +101,7 @@ public class LibraryService
         if (book == null)
             throw new InvalidOperationException("Book not found.");
 
-        book.AvailableCopies++;
+        book.ReturnCopy();
         record.IsReturned = true;
     }
 }
