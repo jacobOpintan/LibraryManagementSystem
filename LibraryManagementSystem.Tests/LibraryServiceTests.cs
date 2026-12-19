@@ -143,4 +143,25 @@ public void ReturnCopy_ShouldNotExceedTotalCopies()
     Assert.Throws<InvalidOperationException>(
         () => book.ReturnCopy());
 }
+[Fact]
+public void BorrowRecord_ShouldRejectInvalidRecordId()
+{
+    Assert.Throws<ArgumentException>(() =>
+        new LibraryManagementSystem.Models.BorrowRecord(
+            0, 1, 1));
+}
+[Fact]
+public void BorrowRecord_ShouldRejectInvalidBookId()
+{
+    Assert.Throws<ArgumentException>(() =>
+        new LibraryManagementSystem.Models.BorrowRecord(
+            1, 0, 1));
+}
+[Fact]
+public void BorrowRecord_ShouldRejectInvalidBorrowerId()
+{
+    Assert.Throws<ArgumentException>(() =>
+        new LibraryManagementSystem.Models.BorrowRecord(
+            1, 1, 0));
+}
 }

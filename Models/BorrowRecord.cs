@@ -10,6 +10,24 @@ public class BorrowRecord
 
     public BorrowRecord(int id, int bookId, int borrowerId)
     {
+        if (id <= 0)
+        {
+            throw new ArgumentException(
+                "Record ID must be greater than zero.");
+        }
+
+        if (bookId <= 0)
+        {
+            throw new ArgumentException(
+                "Book ID must be greater than zero.");
+        }
+
+        if (borrowerId <= 0)
+        {
+            throw new ArgumentException(
+                "Borrower ID must be greater than zero.");
+        }
+
         Id = id;
         BookId = bookId;
         BorrowerId = borrowerId;
