@@ -105,4 +105,33 @@ public class LibraryServiceTests
         Assert.Throws<InvalidOperationException>(
             () => service.ReturnBook(1));
     }
+
+    [Fact]
+public void BorrowBook_ShouldRejectWhenAllCopiesAreBorrowed()
+{
+    var service = new LibraryService();
+
+    service.BorrowBook(1, 1);
+    service.BorrowBook(1, 1);
+    service.BorrowBook(1, 1);
+
+    Assert.Throws<InvalidOperationException>(
+        () => service.BorrowBook(1, 1));
+}
+[Fact]
+public void RegisterBorrower_ShouldRejectEmptyName()
+{
+    var service = new LibraryService();
+
+    Assert.Throws<ArgumentException>(
+        () => service.RegisterBorrower(""));
+}
+[Fact]
+public void ReturnBook_ShouldRejectUnknownRecord()
+{
+    var service = new LibraryService();
+
+    Assert.Throws<InvalidOperationException>(
+        () => service.ReturnBook(999));
+}
 }
