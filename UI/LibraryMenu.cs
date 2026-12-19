@@ -99,15 +99,24 @@ public class LibraryMenu
     }
 
     private void ViewBooks()
-    {
-        Console.WriteLine("\n--- BOOK LIST ---");
+{
+    Console.WriteLine("\n--- BOOK LIST ---");
 
-        foreach (Book book in _libraryService.GetAllBooks())
-        {
-            Console.WriteLine(
-                $"ID: {book.Id} | Title: {book.Title} | Author: {book.Author} | Available: {book.AvailableCopies}");
-        }
+    var books = _libraryService.GetAllBooks();
+
+    if (books.Count == 0)
+    {
+        Console.WriteLine("No books available.");
+        return;
     }
+
+    foreach (Book book in books)
+    {
+        Console.WriteLine(
+            $"ID: {book.Id} | Title: {book.Title} | Author: {book.Author} | " +
+            $"Available: {book.AvailableCopies}/{book.TotalCopies}");
+    }
+}
 
     private void RegisterBorrower()
     {
