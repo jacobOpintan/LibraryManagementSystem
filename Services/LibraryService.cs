@@ -104,4 +104,16 @@ public class LibraryService
         book.ReturnCopy();
         record.MarkAsReturned();
     }
+
+    public IEnumerable<(BorrowRecord Record, Book Book, Borrower Borrower)>
+    GetBorrowingDetails()
+    {
+        return _borrowRecords.Select(record =>
+        {
+            Book book = _books.First(b => b.Id == record.BookId);
+            Borrower borrower = _borrowers.First(b => b.Id == record.BorrowerId);
+
+            return (record, book, borrower);
+        });
+    }
 }

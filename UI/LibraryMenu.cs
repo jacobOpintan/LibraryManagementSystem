@@ -187,18 +187,18 @@ public class LibraryMenu
 
     private void ViewBorrowingRecords()
     {
-        Console.WriteLine("\n--- BORROWING RECORDS ---");
+        var records = _libraryService.GetBorrowingDetails();
 
-        foreach (BorrowRecord record in _libraryService.GetAllBorrowRecords())
+        Console.WriteLine("\nBORROWING RECORDS");
+
+        foreach (var item in records)
         {
-            Book? book = _libraryService.GetAllBooks()
-                .FirstOrDefault(b => b.Id == record.BookId);
-
-            Borrower? borrower = _libraryService.GetAllBorrowers()
-                .FirstOrDefault(b => b.Id == record.BorrowerId);
-
             Console.WriteLine(
-                $"Record ID: {record.Id} | Book: {book?.Title} | Borrower: {borrower?.Name} | Date: {record.BorrowDate} | Returned: {record.IsReturned}");
+                $"Record ID: {item.Record.Id} | " +
+                $"Book: {item.Book.Title} | " +
+                $"Borrower: {item.Borrower.Name} | " +
+                $"Date: {item.Record.BorrowDate} | " +
+                $"Returned: {(item.Record.IsReturned ? "Yes" : "No")}");
         }
     }
 }
