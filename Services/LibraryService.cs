@@ -82,8 +82,8 @@ public class LibraryService
             new BorrowRecord(
                 _nextRecordId++,
                 bookId,
-                borrowerId,
-                DateTime.Now));
+                borrowerId
+                ));
     }
 
     public void ReturnBook(int recordId)
@@ -102,6 +102,6 @@ public class LibraryService
             throw new InvalidOperationException("Book not found.");
 
         book.ReturnCopy();
-        record.IsReturned = true;
+        record.MarkAsReturned();
     }
 }
