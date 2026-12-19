@@ -73,8 +73,7 @@ public class LibraryService
         if (book == null)
             throw new InvalidOperationException("Book not found.");
 
-        if (book.AvailableCopies <= 0)
-            throw new InvalidOperationException("No available copies.");
+        
 
         book.BorrowCopy();
 
