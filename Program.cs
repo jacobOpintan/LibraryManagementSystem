@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using LibraryManagementSystem.Models;
 
 class Program
 {
@@ -190,48 +191,4 @@ class Program
     }
 }
 
-class Book
-{
-    public int Id;
-    public string Title;
-    public string Author;
-    public int AvailableCopies;
 
-    public Book(int id, string title, string author, int availableCopies)
-    {
-        Id = id;
-        Title = title;
-        Author = author;
-        AvailableCopies = availableCopies;
-    }
-}
-
-class Borrower
-{
-    public int Id;
-    public string Name;
-
-    public Borrower(int id, string name)
-    {
-        Id = id;
-        Name = name;
-    }
-}
-
-class BorrowRecord
-{
-    public int Id;
-    public int BookId;
-    public int BorrowerId;
-    public DateTime BorrowDate;
-    public bool IsReturned;
-
-    public BorrowRecord(int id, int bookId, int borrowerId, DateTime borrowDate)
-    {
-        Id = id;
-        BookId = bookId;
-        BorrowerId = borrowerId;
-        BorrowDate = borrowDate;
-        IsReturned = false;
-    }
-}
